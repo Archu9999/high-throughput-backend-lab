@@ -1,7 +1,11 @@
 package io.reflectoring.com.company.backend.controller; //this file belong to this folder
 
+import io.reflectoring.com.company.backend.MessageDto;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController //@RestController tells spring this class will handle web requests
@@ -25,9 +29,15 @@ public class LoadTestController {
     return 1;
 }
 //Return ResponseEntity (best when you want status codes)
-    @GetMapping("/zing")
-    public ResponseEntity<String> zing(){
-        return ResponseEntity.ok("not ok");
+@GetMapping("/zing")
+public ResponseEntity<String> zing() {
+    return ResponseEntity.status(HttpStatus.OK)
+            .header("X-Test", "value")
+            .body("not ok");
+}
+    @PostMapping("/echo")
+    public MessageDto echo(@RequestBody MessageDto message) {
+        return message;
     }
 }
 
